@@ -2030,3 +2030,75 @@ class TestHTMLBlocks(TestCase):
                 '''
             )
         )
+
+    def test_raw_block_tail_with_entities(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                <div>raw</div> Terms &amp; Conditions &#169; 2026
+
+                A paragraph.
+                """
+            ),
+            self.dedent(
+                """
+                <div>raw</div>
+                <p>Terms &amp; Conditions &#169; 2026</p>
+                <p>A paragraph.</p>
+                """
+            )
+        )
+
+    def test_raw_block_tail_with_self_closing_tag(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                <div>raw</div> An <img src="a.png" /> image.
+
+                <div>more raw</div>
+                """
+            ),
+            self.dedent(
+                """
+                <div>raw</div>
+                <p>An <img src="a.png" /> image.</p>
+                <div>more raw</div>
+                """
+            )
+        )
+
+    def test_raw_block_followed_by_comment(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                <div>raw</div> <!-- comment -->
+                A paragraph.
+                """
+            ),
+            self.dedent(
+                """
+                <div>raw</div>
+                <!-- comment -->
+                <p>A paragraph.</p>
+                """
+            )
+        )
+
+    def test_raw_empty_blocks_on_one_line(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                <hr><hr>
+
+                A paragraph.
+                """
+            ),
+            self.dedent(
+                """
+                <hr>
+                <hr>
+
+                <p>A paragraph.</p>
+                """
+            )
+        )

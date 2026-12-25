@@ -362,10 +362,10 @@ class HTMLExtractor(htmlparser.HTMLParser):
 
     def handle_empty_tag(self, data: str, is_block: bool):
         """ Handle empty tags (`<data>`). """
-        if self.inraw or self.intail:
+        if self.inraw:
             # Append this to the existing raw block
             self._cache.append(data)
-        elif self.at_line_start() and is_block:
+        elif is_block and (self.intail or self.at_line_start()):
             # Handle this as a standalone raw block
             if blank_line_re.match(self.rawdata[self.line_offset + self.offset + len(data):]):
                 # Preserve blank line after tag in raw block.

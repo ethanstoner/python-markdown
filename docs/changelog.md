@@ -18,6 +18,10 @@ See the [Contributing Guide](contributing.md) for details.
 
 * Fix quadratic rendering time for deeply nested square brackets which are all
   closed, a regression in 3.11.5 (#1764).
+* Character references, comments, processing instructions, and self-closing
+  tags which follow a raw HTML block on the same line, as in
+  `<div>raw</div> this &amp; that`, now stay in place. They were moved to the
+  next raw HTML block or to the end of the document.
 
 ## [3.11.5] - 2026-12-24
 
